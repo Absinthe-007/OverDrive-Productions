@@ -1,4 +1,4 @@
-# Game Picker
+# OverDrive Productions
 NFL and NBA projected winners, scores, spreads, totals and player props, with weekly graded accuracy.
 
 - `fetch.py` pulls schedules, box scores, injuries and DraftKings lines (ESPN), NFL stats (nflverse).

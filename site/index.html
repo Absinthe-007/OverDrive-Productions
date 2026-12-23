@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game picker</title>
+<title>OverDrive Productions</title>
 <meta name="claude:search" content="NFL and NBA picks app. Shows a projected winner, score and spread for each upcoming game, player prop projections with over or under picks against DraftKings lines, and a weekly accuracy report by stat and position. Deep green header, white scoreboard cards, coral accents. Also known as a sports picker, prop board or betting model.">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,12 +15,12 @@ h1,h2,h3,.num{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1
 </style></head><body>
 <style>
 header{background:var(--deep);color:#fff;padding-block:22px 0}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}h1{font-size:34px;font-weight:800}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}h1{font-size:clamp(28px,7vw,34px);font-weight:800}
 .seg{display:flex;background:#ffffff22;border-radius:10px;padding:4px}.seg button{border:0;background:none;color:#fff;min-height:40px;padding:0 22px;border-radius:7px;font-weight:700;cursor:pointer}.seg [aria-pressed=true]{background:var(--lime);color:#00332b}
 nav{display:flex;gap:6px;margin-top:16px}nav button{border:0;background:none;color:#d5e6e1;padding:10px 16px 12px;min-height:46px;font-weight:600;border-radius:10px 10px 0 0;cursor:pointer}nav [aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{padding-block:24px 64px}
 </style>
-<header><div class="w"><div class="top"><div><h1>Game picker</h1><div class="sm" id="upd" style="color:#cfe3dd">Loading picks…</div></div><div class="seg" role="group" aria-label="League"><button id="s-nfl">NFL</button><button id="s-nba">NBA</button></div></div>
+<header><div class="w"><div class="top"><div><h1>OverDrive Productions</h1><div class="sm" id="upd" style="color:#cfe3dd">Loading picks…</div></div><div class="seg" role="group" aria-label="League"><button id="s-nfl">NFL</button><button id="s-nba">NBA</button></div></div>
 <nav role="tablist"><button role="tab" id="t-games">Games</button><button role="tab" id="t-props">Player props</button><button role="tab" id="t-accuracy">Accuracy</button></nav></div></header>
 <main class="w">
 <style>
