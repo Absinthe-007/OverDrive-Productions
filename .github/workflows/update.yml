@@ -1,0 +1,48 @@
+name: Update picks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 9 * * *'
+      timezone: 'America/Chicago'
+    - cron: '37 16 * * *'
+      timezone: 'America/Chicago'
+permissions:
+  contents: write
+concurrency:
+  group: update-picks
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore game history
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/*.json.gz
+            data/*.pkl
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - run: python fetch.py
+      - run: python build.py
+      - name: Save game history
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/*.json.gz
+            data/*.pkl
+          key: history-${{ github.run_id }}
+      - name: Save picks and grades
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site data/ledger.json
+          git diff --cached --quiet || git commit -m "Update picks and grades"
+          git pull --rebase
+          git push
